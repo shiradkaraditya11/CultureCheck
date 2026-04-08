@@ -1,0 +1,437 @@
+/* ============================================
+   SASSY CULTURE CHECK — styles.css
+   Brand palette:
+     Deep green   #16321F
+     Mid green    #1C3D28
+     Accent green #3DD68C
+     Purple       #2D0A5E
+     Cream        #F3F2EC
+     Dark text    #0C1D12
+   ============================================ */
+
+/* ---- RESET & BASE ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  background: #16321F;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- PAGE SYSTEM ---- */
+.page {
+  display: none;
+  min-height: 100vh;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  animation: fade-in 0.4s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- PANEL (content wrapper) ---- */
+.panel {
+  flex: 1;
+  padding: 3.5rem 2rem 5rem;
+  max-width: 620px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- BACKGROUND THEMES ---- */
+.bg-green  { background: #16321F; }
+.bg-cream  { background: #F3F2EC; }
+.bg-purple { background: #2D0A5E; }
+
+/* ---- PROGRESS BAR ---- */
+.progress-bar {
+  height: 3px;
+  border-radius: 2px;
+  margin-bottom: 3rem;
+  overflow: hidden;
+}
+
+.bg-green  .progress-bar,
+.bg-purple .progress-bar { background: rgba(255, 255, 255, 0.12); }
+
+.bg-cream  .progress-bar { background: rgba(0, 0, 0, 0.1); }
+
+.progress-fill {
+  height: 100%;
+  background: #3DD68C;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+/* ---- EYEBROW PILL ---- */
+.pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  padding: 5px 14px;
+  display: inline-block;
+  margin-bottom: 1.75rem;
+  width: fit-content;
+}
+
+.bg-green  .pill,
+.bg-purple .pill {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.bg-cream .pill {
+  background: #16321F;
+  color: #3DD68C;
+}
+
+/* ---- TYPOGRAPHY ---- */
+h1 {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.08;
+  color: #fff;
+  margin-bottom: 1.25rem;
+}
+
+h1 em {
+  font-style: normal;
+  color: #3DD68C;
+}
+
+h2 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.75rem;
+}
+
+.bg-green  h2,
+.bg-purple h2 { color: #fff; }
+
+.bg-cream  h2 { color: #0C1D12; }
+
+.subtitle {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.bg-green  .subtitle,
+.bg-purple .subtitle { color: rgba(255, 255, 255, 0.6); }
+
+.bg-cream  .subtitle { color: #3D5045; }
+
+/* ---- STAT BLOCK ---- */
+.stat-block {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 18px 24px;
+  display: inline-block;
+  margin-bottom: 2.5rem;
+}
+
+.stat-number {
+  font-size: 34px;
+  font-weight: 800;
+  color: #3DD68C;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* ---- BUTTONS ---- */
+.btn {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  border-radius: 100px;
+  padding: 16px 36px;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: filter 0.2s, transform 0.2s;
+  display: inline-block;
+}
+
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-accent {
+  background: #3DD68C;
+  color: #0C1D12;
+}
+
+.btn-accent:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  background: #16321F;
+  color: #3DD68C;
+}
+
+.btn-dark:hover:not(:disabled) {
+  filter: brightness(1.3);
+  transform: translateY(-2px);
+}
+
+.btn-nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 2.5rem;
+  align-items: center;
+}
+
+/* ---- ROLE GRID ---- */
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+
+.role-card {
+  border: 1.5px solid #D0CEC5;
+  border-radius: 16px;
+  padding: 20px 16px;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.2s, background 0.2s;
+  user-select: none;
+}
+
+.role-card:hover {
+  border-color: #16321F;
+  background: #EDF6F0;
+}
+
+.role-card.selected {
+  border: 2px solid #16321F;
+  background: #EDF6F0;
+}
+
+.role-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0C1D12;
+  margin-bottom: 4px;
+}
+
+.role-sub {
+  font-size: 12px;
+  color: #7A8F82;
+}
+
+.role-badge {
+  font-size: 10px;
+  font-weight: 700;
+  background: #16321F;
+  color: #3DD68C;
+  border-radius: 100px;
+  padding: 3px 10px;
+  display: inline-block;
+  margin-top: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---- CONTEXT NOTE ---- */
+.context-note {
+  font-size: 13px;
+  color: #5A7062;
+  border-left: 3px solid #3DD68C;
+  padding: 10px 16px;
+  margin-bottom: 1.5rem;
+  display: none;
+  line-height: 1.6;
+  border-radius: 0 6px 6px 0;
+  background: rgba(61, 214, 140, 0.06);
+}
+
+/* ---- QUESTION PAGE ---- */
+.q-number {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 1rem;
+}
+
+.q-text {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+  margin-bottom: 1.75rem;
+}
+
+.option-btn {
+  width: 100%;
+  text-align: left;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 16px 20px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.05);
+  margin-bottom: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  line-height: 1.4;
+}
+
+.option-btn:hover {
+  border-color: rgba(61, 214, 140, 0.5);
+  background: rgba(61, 214, 140, 0.08);
+  color: #fff;
+}
+
+.option-btn.selected {
+  border: 2px solid #3DD68C;
+  background: rgba(61, 214, 140, 0.1);
+  color: #fff;
+}
+
+/* ---- RESULT PAGE ---- */
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.score-track {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+
+.score-fill {
+  height: 100%;
+  border-radius: 4px;
+  width: 0%;
+  transition: width 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.score-fill.low  { background: #E24B4A; }
+.score-fill.mid  { background: #EF9F27; }
+.score-fill.high { background: #3DD68C; }
+
+/* ---- VERDICT CARD ---- */
+.verdict-card {
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s;
+}
+
+.verdict-card.low  { background: rgba(226, 75, 74, 0.08);  border-color: rgba(226, 75, 74, 0.25); }
+.verdict-card.mid  { background: rgba(239, 159, 39, 0.08); border-color: rgba(239, 159, 39, 0.25); }
+.verdict-card.high { background: rgba(61, 214, 140, 0.08); border-color: rgba(61, 214, 140, 0.25); }
+
+.verdict-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: 0.75rem;
+}
+
+.verdict-score {
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.verdict-score.low  { color: #E24B4A; }
+.verdict-score.mid  { color: #EF9F27; }
+.verdict-score.high { color: #3DD68C; }
+
+.verdict-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+
+.verdict-body {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ---- RESTART ---- */
+.restart-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.restart-btn {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.restart-btn:hover { color: rgba(255, 255, 255, 0.6); }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 520px) {
+  h1 { font-size: 30px; }
+  h2 { font-size: 20px; }
+  .panel { padding: 2.5rem 1.25rem 4rem; }
+  .role-grid { grid-template-columns: 1fr; }
+  .verdict-score { font-size: 52px; }
+  .verdict-card { padding: 2rem 1.5rem; }
+}

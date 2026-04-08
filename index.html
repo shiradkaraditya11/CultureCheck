@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="8 questions. No fluff. Find out if your company's culture is alive and moving — or quietly calcifying.">
+  <meta property="og:title" content="Is Your Company Sassy Enough? | Culture Check">
+  <meta property="og:description" content="8 questions. No fluff. Find out if your culture is alive and moving with the world.">
+  <title>Is Your Company Sassy Enough? | Culture Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==============================
+       PAGE 1: INTRO
+  ============================== -->
+  <div class="page active bg-green" id="page-intro">
+    <div class="panel">
+      <div class="pill">culture check · 3 min</div>
+      <h1>Is your company<br><em>sassy enough?</em></h1>
+      <p class="subtitle">8 questions. No fluff. Find out if your culture is alive and moving with the world — or quietly calcifying while everything around it changes.</p>
+      <div class="stat-block">
+        <div class="stat-number">68%</div>
+        <div class="stat-label">of employees are emotionally disengaged at work.</div>
+      </div>
+      <button class="btn btn-accent" onclick="goToPage('role')">Let's find out →</button>
+    </div>
+  </div>
+
+  <!-- ==============================
+       PAGE 2: ROLE SELECTOR
+  ============================== -->
+  <div class="page bg-cream" id="page-role">
+    <div class="panel">
+      <div class="progress-bar"><div class="progress-fill" style="width: 8%;"></div></div>
+      <div class="pill">step 1 of 2</div>
+      <h2>What's your role in<br>your organisation?</h2>
+
+      <div class="role-grid">
+        <div class="role-card" data-type="priority" onclick="pickRole(this)">
+          <div class="role-title">HR / People &amp; Culture</div>
+          <div class="role-sub">You build the culture</div>
+          <div class="role-badge">priority</div>
+        </div>
+        <div class="role-card" data-type="priority" onclick="pickRole(this)">
+          <div class="role-title">C-Suite / Leadership</div>
+          <div class="role-sub">You set the tone</div>
+          <div class="role-badge">priority</div>
+        </div>
+        <div class="role-card" data-type="other" onclick="pickRole(this)">
+          <div class="role-title">Marketing</div>
+          <div class="role-sub">Brand, content, growth</div>
+        </div>
+        <div class="role-card" data-type="other" onclick="pickRole(this)">
+          <div class="role-title">Sales</div>
+          <div class="role-sub">Revenue &amp; relationships</div>
+        </div>
+        <div class="role-card" data-type="other" onclick="pickRole(this)">
+          <div class="role-title">Operations</div>
+          <div class="role-sub">Finance, admin, legal</div>
+        </div>
+        <div class="role-card" data-type="other" onclick="pickRole(this)">
+          <div class="role-title">Something Else</div>
+          <div class="role-sub">Engineering, design, etc.</div>
+        </div>
+      </div>
+
+      <div class="context-note" id="context-note"></div>
+
+      <div class="btn-nav">
+        <button class="btn btn-dark" id="btn-role" disabled onclick="beginQuestions()">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================
+       PAGE 3: QUESTIONS
+  ============================== -->
+  <div class="page bg-green" id="page-question">
+    <div class="panel">
+      <div class="progress-bar"><div class="progress-fill" id="progress-q" style="width: 0%;"></div></div>
+      <div class="q-number" id="q-number">QUESTION 1 OF 8</div>
+      <div class="q-text" id="q-text"></div>
+      <div id="q-options"></div>
+      <div class="btn-nav">
+        <button class="btn btn-accent" id="btn-next" disabled onclick="advance()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================
+       PAGE 4: RESULT
+  ============================== -->
+  <div class="page bg-purple" id="page-result">
+    <div class="panel">
+      <div class="pill">your verdict</div>
+      <div class="score-row">
+        <span id="score-total">0 / 24</span>
+        <span id="score-pct">0%</span>
+      </div>
+      <div class="score-track">
+        <div class="score-fill" id="score-fill"></div>
+      </div>
+      <div class="verdict-card" id="verdict-card">
+        <div class="verdict-label">culture score</div>
+        <div class="verdict-score" id="verdict-score"></div>
+        <div class="verdict-title" id="verdict-title"></div>
+        <div class="verdict-body" id="verdict-body"></div>
+      </div>
+      <div class="restart-wrap">
+        <button class="restart-btn" onclick="reset()">start over</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
